@@ -19,7 +19,7 @@ const CONFIG = {
   waNumber: '6289654082548',
 
   // Email yang tampil pada tombol "Email"
-  email: 'fiqihwijaya86@gmail.com',
+  email: 'fiqihwijaya@protonmail.com',
 
   // Link sosial media. Ganti USERNAME_ANDA dengan username Anda.
   social: {
