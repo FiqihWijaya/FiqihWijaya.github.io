@@ -1,4 +1,4 @@
-Website Personal
+Website Personal Saya, jasavarokah.my.id
 
 dengan isi:
 * Layanan Umum
@@ -7,5 +7,3 @@ dengan isi:
 * Form Layanan
 * Metode Pembayaran
 * Akun Sosial Media
-
-Website = jasavarokah.my.id
