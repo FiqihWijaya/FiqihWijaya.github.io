@@ -4,7 +4,7 @@
   =====================================================================
   JASA VAROKAH - index.html
   Berisi STRUKTUR & ISI halaman. Tampilan ada di style.css,
-  fungsi (carousel, form WhatsApp, musik) ada di script.js.
+  fungsi (carousel, form WhatsApp) ada di script.js.
 
   CARA MENGGANTI DATA PENTING:
   1. Nomor WhatsApp, email, dan link sosmed  -> script.js (bagian CONFIG)
@@ -403,17 +403,6 @@
 <footer class="site-footer">
   <div class="wrap">© <span id="tahun">2026</span> Jasa Varokah. - Jasa website sederhana &amp; multi-service support terpercaya.</div>
 </footer>
-
-<!-- ======================= MUSIK LATAR =======================
-  Tombol musik di pojok kanan bawah. Browser tidak mengizinkan musik
-  otomatis berbunyi, jadi pengunjung harus menekan tombol ini.
-  Untuk memakai lagu Anda sendiri: taruh file MP3 bernama
-  assets/musik-latar.mp3 (pakai lagu bebas hak cipta/berlisensi).
-  Jika file tidak ada, script.js memutar melodi lembut buatan sendiri. -->
-<audio id="bgm" src="assets/musik-latar.mp3" loop preload="none"></audio>
-<button id="musicBtn" class="music-btn" type="button" aria-pressed="false" aria-label="Putar musik latar">
-  <span class="music-ic" aria-hidden="true">🎵</span><span class="music-txt">Musik</span>
-</button>
 
 <!-- File fungsi (dimuat terakhir agar halaman tampil lebih cepat) -->
 <script src="script.js" defer></script>

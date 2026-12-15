@@ -394,22 +394,10 @@ nav a.btn { color: var(--brand-ink); }
   border: 1px solid var(--line); border-radius: 14px; padding: 10px;
 }
 
-.site-footer { padding: 28px 0 90px; color: var(--muted); font-size: .9rem; text-align: center; border-top: 1px solid var(--line); }
+.site-footer { padding: 28px 0; color: var(--muted); font-size: .9rem; text-align: center; border-top: 1px solid var(--line); }
 
 
-/* ---------- 12. TOMBOL MUSIK (melayang di pojok kanan bawah) ---------- */
-.music-btn {
-  position: fixed; right: 16px; bottom: 16px; z-index: 20;
-  display: flex; align-items: center; gap: 8px; cursor: pointer;
-  padding: 10px 16px; border: 0; border-radius: 999px;
-  background: var(--brand); color: var(--brand-ink); font: inherit; font-weight: 700;
-  box-shadow: var(--shadow);
-}
-.music-btn[aria-pressed="true"] .music-ic { animation: goyang 1s ease-in-out infinite; }
-@keyframes goyang { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg); } }
-
-
-/* ---------- 13. RESPONSIF (HP & tablet) ---------- */
+/* ---------- 12. RESPONSIF (HP & tablet) ---------- */
 @media (max-width: 760px) {
   nav a:not(.btn) { display: none; }                  /* di HP hanya tombol "Pesan" */
   .hero-grid, .about, .contact-grid { grid-template-columns: 1fr; }
@@ -423,6 +411,5 @@ nav a.btn { color: var(--brand-ink); }
 /* Hormati pengunjung yang mematikan animasi */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .music-btn[aria-pressed="true"] .music-ic { animation: none; }
   .btn { transition: none; }
 }

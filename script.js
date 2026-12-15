@@ -4,8 +4,7 @@
    1. CONFIG      -> data yang sering diganti (WhatsApp, email, sosmed)
    2. Carousel    -> geser layanan & portfolio dengan tombol panah
    3. Form        -> kirim permintaan ke WhatsApp
-   4. Musik       -> tombol putar/jeda musik latar
-   5. Lain-lain   -> tahun otomatis di footer
+   4. Lain-lain   -> tahun otomatis di footer
    ===================================================================== */
 
 'use strict';
@@ -155,105 +154,7 @@ function aktifkanForm() {
 
 
 /* ---------------------------------------------------------------------
-   4. MUSIK LATAR
-   - Browser melarang musik otomatis, jadi musik baru bunyi setelah
-     tombol ditekan.
-   - Prioritas 1: file assets/musik-latar.mp3 (jika Anda menaruhnya).
-   - Prioritas 2: melodi lembut buatan sendiri (Web Audio), dipakai
-     otomatis bila file MP3 tidak ada.
-   --------------------------------------------------------------------- */
-function aktifkanMusik() {
-  const tombol = document.getElementById('musicBtn');
-  const audio = document.getElementById('bgm');
-  if (!tombol) return;
-
-  let sedangPutar = false;
-  let ctx = null;        // AudioContext untuk melodi buatan
-  let master = null;     // pengatur volume melodi
-  let timer = null;      // pengulang tiap pergantian akord
-  let pakaiSintetis = false;
-
-  // Urutan akord hangat (frekuensi nada dalam Hz): Cmaj7 - Am7 - Fmaj7 - G
-  const akord = [
-    [261.63, 329.63, 392.00, 493.88],
-    [220.00, 261.63, 329.63, 392.00],
-    [174.61, 220.00, 261.63, 329.63],
-    [196.00, 246.94, 293.66, 392.00]
-  ];
-  let urutan = 0;
-
-  // Mainkan satu akord: nada naik pelan lalu turun pelan (lembut)
-  function mainkanAkord(nada) {
-    const t = ctx.currentTime;
-    nada.forEach(function (f) {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.value = f;
-      gain.gain.setValueAtTime(0, t);
-      gain.gain.linearRampToValueAtTime(0.5, t + 1.2);
-      gain.gain.linearRampToValueAtTime(0, t + 4.2);
-      osc.connect(gain);
-      gain.connect(master);
-      osc.start(t);
-      osc.stop(t + 4.3);
-    });
-  }
-
-  function mulaiSintetis() {
-    pakaiSintetis = true;
-    if (!ctx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return false;           // browser terlalu lama, tanpa musik
-      ctx = new AC();
-      master = ctx.createGain();
-      master.gain.value = 0.07;        // volume kecil agar tidak mengganggu
-      master.connect(ctx.destination);
-    }
-    ctx.resume();
-    mainkanAkord(akord[urutan % akord.length]);
-    timer = setInterval(function () {
-      urutan++;
-      mainkanAkord(akord[urutan % akord.length]);
-    }, 4000);
-    return true;
-  }
-
-  function hentikanSintetis() {
-    clearInterval(timer);
-    if (ctx) ctx.suspend();
-  }
-
-  // Ubah tampilan tombol sesuai status
-  function setTampilan(putar) {
-    sedangPutar = putar;
-    tombol.setAttribute('aria-pressed', String(putar));
-    tombol.setAttribute('aria-label', putar ? 'Jeda musik latar' : 'Putar musik latar');
-    tombol.querySelector('.music-txt').textContent = putar ? 'Jeda' : 'Musik';
-  }
-
-  tombol.addEventListener('click', function () {
-    // Sedang bunyi -> jeda
-    if (sedangPutar) {
-      if (pakaiSintetis) hentikanSintetis(); else audio.pause();
-      setTampilan(false);
-      return;
-    }
-
-    // Belum bunyi -> coba MP3 dulu, kalau gagal pakai melodi buatan
-    audio.volume = 0.4;
-    audio.play().then(function () {
-      pakaiSintetis = false;
-      setTampilan(true);
-    }).catch(function () {
-      if (mulaiSintetis()) setTampilan(true);
-    });
-  });
-}
-
-
-/* ---------------------------------------------------------------------
-   5. LAIN-LAIN: tahun otomatis di footer
+   4. LAIN-LAIN: tahun otomatis di footer
    --------------------------------------------------------------------- */
 function isiTahun() {
   const el = document.getElementById('tahun');
@@ -268,6 +169,5 @@ document.addEventListener('DOMContentLoaded', function () {
   pasangKontak();
   document.querySelectorAll('[data-carousel]').forEach(aktifkanCarousel);
   aktifkanForm();
-  aktifkanMusik();
   isiTahun();
 });
